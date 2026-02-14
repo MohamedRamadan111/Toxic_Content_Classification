@@ -1,0 +1,5 @@
+Timestamp,Input_Text,Label,Confidence
+2026-02-14 18:55:16.157162,I will kill you,LABEL_7,0.6585228443145752
+2026-02-14 18:56:53.355568,Have a nice day,LABEL_3,0.9614152908325195
+2026-02-14 19:17:57.796132,a painting of a mountain landscape with flowers and trees,LABEL_3,0.9424094557762146
+2026-02-14 19:19:06.879856,a painting of a mountain landscape with flowers and trees,LABEL_3,0.9424094557762146

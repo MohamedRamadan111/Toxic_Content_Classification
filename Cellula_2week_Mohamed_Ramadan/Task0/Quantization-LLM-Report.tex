@@ -1,0 +1,135 @@
+\documentclass{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{hyperref}
+\geometry{margin=1in}
+
+\title{Efficient Deployment of Large Language Models via Quantization}
+\author{Mohamed Ramadan}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Large Language Models such as BERT require significant memory and computational resources. 
+This report evaluates dynamic INT8 quantization as a solution for reducing model size 
+and improving inference efficiency while maintaining competitive performance.
+\end{abstract}
+
+% ==================================================
+\section{Introduction}
+
+The baseline model used in this study is BERT-base, containing approximately 
+110 million parameters.
+
+Memory usage for FP32 precision is calculated as:
+
+\begin{equation}
+Memory = N \times \frac{bits}{8}
+\end{equation}
+
+% ==================================================
+\section{Baseline FP32 Evaluation}
+
+The baseline FP32 model achieved:
+
+\begin{itemize}
+\item Latency: 2.542 seconds
+\item Model Size: 417.65 MB
+\item Throughput: 3.15 samples/sec
+\end{itemize}
+
+% ==================================================
+\section{INT8 Quantization Results}
+
+After applying dynamic INT8 quantization:
+
+\begin{itemize}
+\item Latency: 2.208 seconds
+\item Model Size: 104.41 MB
+\item Throughput: 3.62 samples/sec
+\end{itemize}
+
+Memory reduction:
+
+\begin{equation}
+Reduction = \frac{417.65}{104.41} \approx 4x
+\end{equation}
+
+% ==================================================
+\section{Latency Benchmarking}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\linewidth]{latency_plot.png}
+\caption{Inference Latency Comparison Between FP32 and INT8}
+\end{figure}
+
+INT8 quantization reduced latency while improving throughput.
+
+% ==================================================
+\section{Accuracy Analysis}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{cm_fp32.png}
+\caption{FP32 Confusion Matrix}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{cm_int8.png}
+\caption{INT8 Confusion Matrix}
+\end{figure}
+
+The confusion matrices demonstrate minimal degradation after quantization.
+
+% ==================================================
+\section{Quantization Pipeline}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.8\linewidth]{pipeline.png}
+\caption{Quantization Deployment Pipeline}
+\end{figure}
+
+% ==================================================
+\section{System-Level Comparison}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lcccc}
+\toprule
+Method & Size (MB) & Latency (s) & Throughput & Reduction \\
+\midrule
+FP32 & 417.65 & 2.542 & 3.15 & 1x \\
+INT8 & 104.41 & 2.208 & 3.62 & 4x \\
+\bottomrule
+\end{tabular}
+\caption{End-to-End Comparison}
+\end{table}
+
+% ==================================================
+\section{Reproducibility}
+
+The full implementation notebook is available at:
+
+\href{https://colab.research.google.com/drive/1sP0mhZe2Za68dIIvkeOrZ4H9dBwfh_5y?usp=sharing}{Notebook Link}
+
+% ==================================================
+\section{Conclusion}
+
+Dynamic INT8 quantization significantly reduces model size (4x reduction) 
+while improving inference latency and throughput. 
+
+This demonstrates that quantization enables scalable deployment of large language models 
+in production environments.
+
+\end{document}
+
+
